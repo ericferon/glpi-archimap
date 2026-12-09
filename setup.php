@@ -23,12 +23,12 @@
  along with Archimap. If not, see <http://www.gnu.org/licenses/>.
  --------------------------------------------------------------------------
  */
-define('PLUGIN_ARCHIMAP_VERSION', '3.3.14');
+define('PLUGIN_ARCHIMAP_VERSION', '3.3.15');
 
 // Minimal GLPI version, inclusive
-define('PLUGIN_ARCHIMAP_MIN_GLPI', '10.0.0');
+define('PLUGIN_ARCHIMAP_MIN_GLPI', '12.0.0');
 // Maximum GLPI version, exclusive
-define('PLUGIN_ARCHIMAP_MAX_GLPI', '11.0.99');
+define('PLUGIN_ARCHIMAP_MAX_GLPI', '12.0.99');
 
 // Init the hooks of the plugins -Needed
 function plugin_init_archimap() {

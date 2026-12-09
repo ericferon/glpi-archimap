@@ -25,7 +25,7 @@
  */
  
 class PluginArchimapConfigMenu extends CommonGLPI {
-   static $rightname = 'plugin_archimap_configuration';
+   static string $rightname = 'plugin_archimap_configuration';
 
    static function getMenuName() {
       return _n('Diagram Configuration', 'Diagrams configuration', 2, 'archimap');
@@ -36,10 +36,7 @@ class PluginArchimapConfigMenu extends CommonGLPI {
 
       $menu                                           = [];
       $menu['title']                                  = self::getMenuName();
-      if (version_compare(GLPI_VERSION,'10.0.99','le')) 
-         $menu['page']                                   = "/".Plugin::getWebDir('archimap', false)."/front/config.php";
-      else
-         $menu['page']                                   = "/plugins/archimap/front/config.php";
+      $menu['page']                                   = "/plugins/archimap/front/config.php";
       $menu['links']['search']                        = PluginArchimapConfig::getSearchURL(false);
       if (PluginArchimapConfig::canCreate()) {
          $menu['links']['add']                        = PluginArchimapConfig::getFormURL(false);

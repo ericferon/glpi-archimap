@@ -31,15 +31,15 @@ if (!defined('GLPI_ROOT')) {
 class PluginArchimapGraph_Item extends CommonDBRelation {
 
    // From CommonDBRelation
-   static public $itemtype_1 = "PluginArchimapGraph";
-   static public $items_id_1 = 'plugin_archimap_graphs_id';
-   static public $take_entity_1 = false ;
+   static public ?string $itemtype_1 = "PluginArchimapGraph";
+   static public ?string $items_id_1 = 'plugin_archimap_graphs_id';
+   static public bool $take_entity_1 = false ;
     
-   static public $itemtype_2 = 'itemtype';
-   static public $items_id_2 = 'items_id';
-   static public $take_entity_2 = true ;
+   static public ?string $itemtype_2 = 'itemtype';
+   static public ?string $items_id_2 = 'items_id';
+   static public bool $take_entity_2 = true ;
    
-   static $rightname = "plugin_archimap";
+   static string $rightname = "plugin_archimap";
 
    
    /*static function getTypeName($nb=0) {

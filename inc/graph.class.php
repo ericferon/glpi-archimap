@@ -30,9 +30,9 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginArchimapGraph extends CommonDBTM {
 
-   public $dohistory=true;
-   static $rightname = "plugin_archimap";
-   protected $usenotepad         = true;
+   public bool $dohistory=true;
+   static string $rightname = "plugin_archimap";
+   protected bool $usenotepad         = true;
    
 // Register other types to be linked to diagrams
    static $types = ['Computer',
@@ -343,11 +343,11 @@ class PluginArchimapGraph extends CommonDBTM {
 
       if (version_compare(GLPI_VERSION,'10.0.99','le')) 
          $out .= Ajax::updateItemOnSelectEvent($field_id,"show_".$p['name'].$rand,
-                                            Plugin::getWebDir("archimap")."/ajax/dropdownTypeArchimap.php",
+                                            "plugins/archimap/ajax/dropdownTypeArchimap.php",
                                             $params, false);
       else
          $out .= Ajax::updateItemOnSelectEvent($field_id,"show_".$p['name'].$rand,
-                                            $CFG_GLPI['root_doc'] . "/plugins/archimap/ajax/dropdownTypeArchimap.php",
+                                            "/plugins/archimap/ajax/dropdownTypeArchimap.php",
                                             $params, false);
       $out .= "<span id='show_".$p['name']."$rand'>";
       $out .= "</span>\n";
@@ -355,11 +355,11 @@ class PluginArchimapGraph extends CommonDBTM {
       $params['graphtype'] = 0;
       if (version_compare(GLPI_VERSION,'10.0.99','le')) 
          $out .= Ajax::updateItem("show_".$p['name'].$rand,
-                               Plugin::getWebDir("archimap")."/ajax/dropdownTypeArchimap.php",
+                               "plugins/archimap/ajax/dropdownTypeArchimap.php",
                                $params, false);
       else
          $out .= Ajax::updateItem("show_".$p['name'].$rand,
-                               $CFG_GLPI['root_doc'] . "/plugins/archimap/ajax/dropdownTypeArchimap.php",
+                               "/plugins/archimap/ajax/dropdownTypeArchimap.php",
                                $params, false);
       if ($p['display']) {
          echo $out;
