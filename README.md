@@ -1,6 +1,9 @@
 # Archimap
 Archimap plugin for GLPI
 
+## This plugin will not be maintained (by me) anymore after GLPI core V12
+(as I have now been retired for 2 years :-)<br/>
+
 This plugin enables you to create Visio-like (architecture) diagrams with elements of the inventory (computers, databases, applications, dataflows, locations, suppliers).<br/>
 The plugin implements the [Draw.io]("http://www.draw.io")'s graphical tool in the GLPI context.<br/>
 Compared to the standard draw.io tool, one tab has been added, containing the GLPI assets.<br/>

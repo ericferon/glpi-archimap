@@ -24,13 +24,24 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
 
 $DB = new DB;
-//header("Content-Type: text/html; charset=UTF-8");
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', READ)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Read access denied']);
+    exit;
+}
+
 if (isset($_GET['test'])) { // return query string as result
 	$test = TRUE;
 	$test = utf8_decode($_GET['test']) == "" || filter_var(utf8_decode($_GET['test']),FILTER_VALIDATE_BOOLEAN);

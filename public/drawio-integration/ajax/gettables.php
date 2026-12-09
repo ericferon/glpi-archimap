@@ -24,10 +24,22 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
+
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', READ)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Read access denied']);
+    exit;
+}
 
 $forbidden_tables = ['glpi_users', 'glpi_authldaps', 'glpi_authmails', 'glpi_certificates'];
 $DB = new DB;
@@ -43,11 +55,16 @@ foreach($tables as $key => $tablecolumn) {
 	$column = $tablecolumn->column;
 	$columncount = substr_count($column, ",") + 1;
 	if (!in_array(strtolower($table), $forbidden_tables)) {
-		$query = "SELECT DISTINCT $column FROM $table";
+		$query = [
+            'SELECT' => [$table => $column
+						 ],
+			'DISTINCT' => true,
+            'FROM' => $table
+			];
 //Toolbox::logInFile("gettables", $query."\n");
 //var_dump($query);
-		if ($result=$DB->doQuery($query)) {
-			while ($data=$DB->fetchAssoc($result)) {
+		if ($result=$DB->request($query)) {
+			foreach ($result as $data) {
 				$datas[$key][]=$columncount == 1 ? $data[$column]: $data;
 			}
 		}

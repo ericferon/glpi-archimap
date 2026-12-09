@@ -24,10 +24,22 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
+
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', READ)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Read access denied']);
+    exit;
+}
 
 $forbidden_tables = ['glpi_users', 'glpi_authldaps', 'glpi_authmails', 'glpi_certificates'];
 $DB = new DB;
@@ -39,20 +51,23 @@ if (isset($tables)) {
 }
 $datas = [];
 foreach($tables as $key => $tablecolumn) {
-	$table = "glpi_plugin_archimap_configs";
 	$columns = explode(",", str_replace(' ', '', $tablecolumn->column)); // suppress spaces and split on comma
+	$query = [
+            'SELECT' => ['glpi_plugin_archimap_configs' => $columns
+						 ],
+            'FROM' => 'glpi_plugin_archimap_configs',
+            'WHERE' => [],
+			'ORDER' => $columns
+			];
 	if (isset($tablecolumn->type))
-		$where = "`type` = '".strtok($tablecolumn->type, " (\t")."'"; // take only first word
-	else
-		$where = "";
-	if (isset($tablecolumn->type) && isset($tablecolumn->key)) $where .= " AND ";
-	if (isset($tablecolumn->key)) $where .= "`key` = '".strtok($tablecolumn->key, " (\t")."'";
-		$query = "SELECT `".implode("`, `", $columns)."` FROM glpi_plugin_archimap_configs".($where?" WHERE ".$where:"")." ORDER BY `".implode("`, `", $columns)."`";
+		$query['WHERE'] = ['type' => strtok($tablecolumn->type, " (\t")]; // take only first word
+	if (isset($tablecolumn->key)) 
+		$query['WHERE'] = ['key' => strtok($tablecolumn->key, " (\t")]; // take only first word
 //Toolbox::logInFile("debug", "getconfig.php:".$query."\n");
 //var_dump($query);
-		if ($result=$DB->doQuery($query)) {
-			if ($DB->numrows($result)>0)
-			{	while ($data=$DB->fetchAssoc($result)) {
+		if ($result=$DB->request($query)) {
+			if (count($result)>0)
+			{	foreach ($result as $data) {
 //Toolbox::logInFile("gettables", print_r($datas,TRUE)."\n");
 					$datas[$key][$data[$columns[0]]]=$data;
 				}

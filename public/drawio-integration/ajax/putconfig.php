@@ -24,10 +24,22 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
+
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', CREATE)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Creation access denied']);
+    exit;
+}
 
 $DB = new DB;
 $keys = file_get_contents('php://input');
@@ -41,10 +53,16 @@ $nbstyles = 0;
 foreach($keys as $key => $typevalue) {
 	$type = $typevalue->type;
 	$value = $typevalue->value;
-    $query = "INSERT INTO glpi_plugin_archimap_configs (type, `key`, value ) VALUES ('$type', '$key', '$value');";
+    $DB->insert(
+        'glpi_plugin_archimap_configs', 
+        [
+        'type'     => $type,
+        'key'      => $key,
+        'value'    => $value
+        ]
+    );
 //Toolbox::logInFile("gettables", "putconfig ".$query."\n");
 //var_dump($query);
-    $result=$DB->doQuery($query);
 	$datas[$key] = $DB->insertId();
     if ($type == 'STYLE') $nbstyles++;
 }

@@ -24,11 +24,23 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
 
+
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', READ)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Read access denied']);
+    exit;
+}
 
 $forbidden_tables = ['glpi_users', 'glpi_authldaps', 'glpi_authmails', 'glpi_certificates'];
 $DB = new DB;

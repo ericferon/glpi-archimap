@@ -42,10 +42,13 @@ if (isset($_POST["graphtype"]) && is_numeric($_POST["graphtype"])) {
 
    // Clean used array
    if (isset($_POST['used']) && is_array($_POST['used']) && (count($_POST['used']) > 0) && array_filter($_POST['used'], 'is_numeric')) {
-      $query = "SELECT `id`
-                FROM `glpi_plugin_archimap_graphs`
-                WHERE `id` IN (".implode(',',$_POST['used']).")
-                      AND `plugin_archimap_graphtypes_id` = '".$_POST["graphtype"]."'";
+      $query = [
+            'SELECT' => ['glpi_plugin_archimap_graphs' => ['id']
+						 ],
+            'FROM' => 'glpi_plugin_archimap_graphs',
+            'WHERE' => ['plugin_archimap_graphtypes_id' => $_POST["graphtype"],
+                        'id' => $_POST['used']]
+			];
 
       foreach ($DB->request($query) AS $data) {
          $used[$data['id']] = $data['id'];

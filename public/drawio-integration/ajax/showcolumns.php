@@ -24,10 +24,22 @@
  --------------------------------------------------------------------------
  */
  
+$AJAX_INCLUDE = 1;
 if (!defined('GLPI_ROOT')) 
    include_once ('../../../../../inc/includes.php');
 else
    include_once (GLPI_ROOT.'/inc/includes.php');
+
+header("Content-Type: application/json; charset=UTF-8");
+// Authentification : session GLPI valide obligatoire
+Session::checkLoginUser();
+
+// Droits
+if (!Session::haveRight('plugin_archimap', READ)) {
+    http_response_code(403);
+    echo json_encode(['error' => 'Archimap : Read access denied']);
+    exit;
+}
 
 $DB = new DB;
 $tablefields = file_get_contents('php://input');
@@ -43,6 +55,7 @@ foreach($tablefields as $id => $criteria) {
 	$query = "SHOW COLUMNS FROM $table";
 	if ($where)
 		$query .= " WHERE ".$where;
+	$query = preg_replace('/;/', '', $query); // remove ';' to mitigate sql injection
 //Toolbox::logInFile("showcolumns", $query."\n");
 //echo $query;
 	if ($result=$DB->doQuery($query)) {

@@ -32,17 +32,24 @@ else
 $DB = new DB;
 //header("Content-Type: text/html; charset=UTF-8");
 if (isset($_GET['plugin_archimap_graphs_id'])) {
-	$plugin_archimap_graphs_id = $DB->escape(utf8_decode($_GET['plugin_archimap_graphs_id']));
+	$plugin_archimap_graphs_id = (int) $DB->escape(utf8_decode($_GET['plugin_archimap_graphs_id']));
 } else {
     die("No 'plugin_archimap_graphs_id' parameter");
 }
+
+if (!PluginArchimapGraph::can($plugin_archimap_graphs_id, UPDATE))
+    die("No UPDATE right to diagram $plugin_archimap_graphs_id");
+
 if (isset($_GET['itemtype'])) {
 	$itemtype = $DB->escape(utf8_decode($_GET['itemtype']));
 } else {
     die("No 'itemtype' parameter");
 }
-$query = "delete from glpi_plugin_archimap_graphs_items where plugin_archimap_graphs_id = ".$plugin_archimap_graphs_id.
-		" and itemtype = '".$itemtype."'";
-//Toolbox::logInFile('linkgraph', "delete from glpi_plugin_archimap_graphs_items : plugin_archimap_graphs_id = ".$plugin_archimap_graphs_id."\n");
-$result=$DB->doQuery($query);
+$DB->delete(
+   'glpi_plugin_archimap_graphs_items', 
+   [
+      'plugin_archimap_graphs_id' => $plugin_archimap_graphs_id,
+      'itemtype' => $itemtype
+   ]
+);
 ?>
