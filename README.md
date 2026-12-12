@@ -3,6 +3,7 @@ Archimap plugin for GLPI
 
 ## This plugin will not be maintained (by me) anymore after GLPI core V12
 (as I have now been retired for 2 years :-)<br/>
+You do not loose your diagrams : you can export them (as xml) from Archimap plugin and import them in diagrams.net (but you will loose the link with GLPI objects !)
 
 This plugin enables you to create Visio-like (architecture) diagrams with elements of the inventory (computers, databases, applications, dataflows, locations, suppliers).<br/>
 The plugin implements the [Draw.io]("http://www.draw.io")'s graphical tool in the GLPI context.<br/>

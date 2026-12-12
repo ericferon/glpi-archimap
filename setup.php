@@ -23,7 +23,7 @@
  along with Archimap. If not, see <http://www.gnu.org/licenses/>.
  --------------------------------------------------------------------------
  */
-define('PLUGIN_ARCHIMAP_VERSION', '3.3.15');
+define('PLUGIN_ARCHIMAP_VERSION', '3.3.16');
 
 // Minimal GLPI version, inclusive
 define('PLUGIN_ARCHIMAP_MIN_GLPI', '12.0.0');
